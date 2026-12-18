@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="9fa4c939-3fe1-4ee3-ad46-e3dcb2359678" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="force-workFlow" doc:id="b81cb159-91a6-4f86-915e-6dbdc3352d72" >
+		<http:listener doc:name="Listener" doc:id="b5dbc11a-5f14-498d-b069-9a0fb07e120a" config-ref="HTTP_Listener_config" path="/work"/>
+		<logger level="INFO" doc:name="Logger" doc:id="c977eef1-5e42-48f1-b638-0c495b5a4cdc" />
+		<ee:transform doc:name="Transform Message" doc:id="1bbecb38-9fb4-4459-a6e0-1505db383ea3" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "done"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
